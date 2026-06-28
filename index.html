@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <h1 class="title">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        Todo
+      </h1>
+      <button class="btn-icon" id="themeToggle" aria-label="テーマ切替">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- 追加フォーム -->
+      <form class="add-form" id="addForm" autocomplete="off">
+        <input
+          type="text"
+          class="add-input"
+          id="taskInput"
+          placeholder="新しいタスクを追加..."
+          maxlength="200"
+          aria-label="タスク名"
+        >
+        <div class="add-meta">
+          <select class="select" id="prioritySelect" aria-label="優先度">
+            <option value="medium">普通</option>
+            <option value="high">高</option>
+            <option value="low">低</option>
+          </select>
+          <input type="date" class="input-date" id="dueDateInput" aria-label="期日">
+          <button type="submit" class="btn btn-primary">追加</button>
+        </div>
+      </form>
+
+      <!-- フィルター & 検索 -->
+      <div class="controls">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" class="search-input" id="searchInput" placeholder="検索...">
+        </div>
+
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="表示フィルター">
+          <button class="filter-tab active" data-filter="all" role="tab">すべて</button>
+          <button class="filter-tab" data-filter="active" role="tab">未完了</button>
+          <button class="filter-tab" data-filter="completed" role="tab">完了</button>
+        </div>
+
+        <div class="priority-filters" id="priorityFilters" aria-label="優先度フィルター">
+          <button class="priority-btn active" data-priority="all">すべて</button>
+          <button class="priority-btn" data-priority="high">高</button>
+          <button class="priority-btn" data-priority="medium">普通</button>
+          <button class="priority-btn" data-priority="low">低</button>
+        </div>
+
+        <div class="toolbar">
+          <span class="item-count" id="itemCount"></span>
+          <div class="sort-wrapper">
+            <label for="sortSelect" class="sort-label">並び替え:</label>
+            <select class="select select-sm" id="sortSelect" aria-label="並び替え">
+              <option value="created">作成日時</option>
+              <option value="priority">優先度</option>
+              <option value="dueDate">期日</option>
+              <option value="alpha">名前順</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- タスクリスト -->
+      <ul class="todo-list" id="todoList" role="list" aria-live="polite" aria-label="タスク一覧"></ul>
+
+      <!-- 空の状態 -->
+      <div class="empty-state" id="emptyState" hidden>
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+        </svg>
+        <p class="empty-title" id="emptyTitle">タスクがありません</p>
+        <p class="empty-sub" id="emptySub">上のフォームからタスクを追加してください</p>
+      </div>
+
+      <!-- フッター -->
+      <div class="footer" id="footer" hidden>
+        <button class="btn btn-ghost" id="clearCompleted">完了済みを削除</button>
+        <button class="btn btn-ghost" id="markAllComplete">すべて完了にする</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
